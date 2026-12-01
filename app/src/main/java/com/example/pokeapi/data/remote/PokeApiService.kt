@@ -19,14 +19,13 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-// Interfaz Retrofit
 interface PokeApiService {
-    // ---- Autenticación (rutas SIN "/" inicial) ----
+    //Login, registro y cerrar sesion
     @POST("register") suspend fun register(@Body body: RegisterRequest): AuthResponse
     @POST("login") suspend fun login(@Body body: LoginRequest): AuthResponse
     @POST("logout") suspend fun logout(): MessageResponse
 
-    // ---- Entrenadores ----
+    //Entrenadores
     @GET("trainers")
     suspend fun getTrainers(@Query("page") page: Int = 1): PageResponse<TrainerDto>
 
@@ -39,7 +38,7 @@ interface PokeApiService {
     @DELETE("trainers/{id}")
     suspend fun deleteTrainer(@Path("id") id: Int): MessageResponse
 
-    // ---- Pokémon ----
+    //Pokémon
     @GET("pokemons")
     suspend fun getMyPokemon(@Query("page") page: Int = 1): PageResponse<PokemonDto>
 

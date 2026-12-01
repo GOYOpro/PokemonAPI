@@ -58,7 +58,7 @@ fun PokeTrainerNavigation(container: AppContainer) {
                 entry<Splash> {
                     SplashScreen(onResult = { logged -> navigator.replaceAll(if (logged) MyPokemon else Login) })
                 }
-               2 entry<Login> {
+                entry<Login> {
                     LoginScreen(
                         onLoggedIn = { navigator.replaceAll(MyPokemon) },
                         onRegisterClick = { navigator.navigate(Register) },

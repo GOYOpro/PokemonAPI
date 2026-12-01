@@ -7,7 +7,6 @@ import com.example.pokeapi.data.repository.AuthRepository
 import com.example.pokeapi.data.repository.PokemonRepository
 import com.example.pokeapi.data.repository.TrainerRepository
 
-// Inyección manual de dependencias
 class AppContainer(context: Context) {
     val tokenManager = TokenManager(context)
     private val api = NetworkModule.createApi(tokenManager)

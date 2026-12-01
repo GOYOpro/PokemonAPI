@@ -9,7 +9,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation3.runtime.NavKey
 import com.example.pokeapi.R
 
-// Pestañas de la NavigationBar
+
 enum class TopLevelDestination(val key: NavKey, @param:StringRes val label: Int, val icon: ImageVector) {
     TEAM(MyPokemon, R.string.nav_team, Icons.Outlined.CatchingPokemon),
     TRAINERS(Trainers, R.string.nav_trainers, Icons.Outlined.Groups),

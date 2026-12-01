@@ -3,7 +3,6 @@ package com.example.pokeapi.ui.navigation
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 
-// Único punto que modifica el back stack
 class Navigator(private val backStack: NavBackStack<NavKey>) {
 
     val current: NavKey? get() = backStack.lastOrNull()

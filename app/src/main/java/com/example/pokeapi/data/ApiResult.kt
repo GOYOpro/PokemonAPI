@@ -5,11 +5,10 @@ import com.google.gson.Gson
 import retrofit2.HttpException
 import java.io.IOException
 
-// Success / Error tipado
 sealed interface ApiResult<out T> {
     data class Success<T>(val data: T) : ApiResult<T>
     data class Error(
-        val code: Int?, // null = sin conexión
+        val code: Int?,
         val message: String,
         val fieldErrors: Map<String, List<String>> = emptyMap(),
     ) : ApiResult<Nothing>
