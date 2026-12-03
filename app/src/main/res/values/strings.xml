@@ -10,4 +10,17 @@
     <string name="splash_title">PokéTrainer</string>
     <string name="splash_tagline">Captura, entrena y comparte tu equipo</string>
     <string name="splash_checking">Revisando tu sesión…</string>
+
+    <!-- Login -->
+    <string name="login_title">¡Bienvenido, entrenador!</string>
+    <string name="login_subtitle">Inicia sesión para ver tu equipo</string>
+    <string name="login_button">Iniciar sesión</string>
+    <string name="login_no_account">¿No tienes cuenta?</string>
+    <string name="login_register">Regístrate</string>
+
+    <!-- Campos comunes -->
+    <string name="field_email">Correo electrónico</string>
+    <string name="field_password">Contraseña</string>
+    <string name="password_show">Mostrar contraseña</string>
+    <string name="password_hide">Ocultar contraseña</string>
 </resources>
