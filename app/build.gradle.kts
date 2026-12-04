@@ -50,6 +50,7 @@ android {
 dependencies {
     // Compose (el BOM controla las versiones de Compose y Material 3)
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)

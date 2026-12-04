@@ -1,7 +1,6 @@
 package com.example.pokeapi.ui.screens.auth
 
 import android.util.Patterns
-import androidx.core.text.buildSpannedString
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -17,84 +16,83 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-val Region = listOf("Kanto", "jotho", "Hoeen", "Sinnoh", "Unova", "Kalos", "Alola")
+val REGIONES = listOf("Kanto", "Johto", "Hoenn", "Sinnoh", "Unova", "Kalos", "Alola", "Galar", "Paldea")
 
-data class RegisterUistate(
+data class RegisterUiState(
     val name: String = "",
     val email: String = "",
     val region: String = "Kanto",
     val password: String = "",
     val passwordConfirmation: String = "",
-    val isLoadig: Boolean = false,
-    val errorMenssage: String? = null,
+    val isLoading: Boolean = false,
+    val errorMessage: String? = null,
     val fieldErrors: Map<String, String> = emptyMap(),
-    val isRegister: Boolean = false
+    val isRegistered: Boolean = false,
 )
 
-class RegisterViewModel (private val authRepository: AuthRepository): ViewModel()
-{
-    private val _uiState = MutableStateFlow(RegisterUistate())
-    val uiSatet: StateFlow<RegisterUistate> = _uiState.asStateFlow()
+class RegisterViewModel(private val authRepository: AuthRepository) : ViewModel() {
 
-    fun onNameChange(name : String) =
-        _uiState.update {
-             it.copy(name = name, fieldErrors = it.fieldErrors - "name", errorMenssage = null)
-        }
+    private val _uiState = MutableStateFlow(RegisterUiState())
+    val uiState: StateFlow<RegisterUiState> = _uiState.asStateFlow()
+
+    fun onNameChange(name: String) =
+        _uiState.update { it.copy(name = name, fieldErrors = it.fieldErrors - "name", errorMessage = null) }
 
     fun onEmailChange(email: String) =
-        _uiState.update{
-             it.copy(email = email, fieldErrors = it.fieldErrors - "email", errorMenssage = null)
-        }
+        _uiState.update { it.copy(email = email, fieldErrors = it.fieldErrors - "email", errorMessage = null) }
 
-    fun onRegioChange(region: String) =
-        _uiState.update {it.copy(region = region, fieldErrors = it.fieldErrors - "region", errorMenssage = null)
-        }
+    fun onRegionChange(region: String) =
+        _uiState.update { it.copy(region = region, fieldErrors = it.fieldErrors - "region", errorMessage = null) }
 
     fun onPasswordChange(password: String) =
-        _uiState.update {it.copy(password = password, fieldErrors = it.fieldErrors - "password", errorMenssage = null)
+        _uiState.update { it.copy(password = password, fieldErrors = it.fieldErrors - "password", errorMessage = null) }
+
+    fun onPasswordConfirmationChange(passwordConfirmation: String) =
+        _uiState.update {
+            it.copy(
+                passwordConfirmation = passwordConfirmation,
+                fieldErrors = it.fieldErrors - "password_confirmation",
+                errorMessage = null,
+            )
         }
 
-    fun onPasswordConfirmationChnge(passwodConfirmation: String) =
-        _uiState.update { it.copy(passwordConfirmation = passwodConfirmation, fieldErrors = it.fieldErrors - "password confirmation", errorMenssage = null)
-        }
-
-    fun register()
-    {
+    fun register() {
         val state = _uiState.value
+        if (state.isLoading) return
 
         val name = state.name.trim()
         val email = state.email.trim()
 
         val errors = buildMap {
-            if(name.isBlank()) put("name", "Campo vacio") else if(name.length > 255) put("name","Maximo de 255 caracteres")
-            if(!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {put("email", "Escribe un correo valido")}
-            if(state.password.isBlank()) { put("password", "Campo vacio")}
-            if(state.password != state.passwordConfirmation){put("password_confirmation","No coincide")}
+            if (name.isBlank()) put("name", "Campo vacío") else if (name.length > 255) put("name", "Máximo 255 caracteres")
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) put("email", "Escribe un correo válido")
+            if (state.password.isBlank()) put("password", "Campo vacío")
+            if (state.password != state.passwordConfirmation) put("password_confirmation", "Las contraseñas no coinciden")
         }
 
-        if(errors.isNotEmpty()){
+        if (errors.isNotEmpty()) {
             _uiState.update { it.copy(fieldErrors = errors) }
             return
         }
 
-        _uiState.update { it.copy(isLoadig = true, errorMenssage = null, fieldErrors = emptyMap()) }
+        _uiState.update { it.copy(isLoading = true, errorMessage = null, fieldErrors = emptyMap()) }
         viewModelScope.launch {
             val request = RegisterRequest(
                 name = name,
                 email = email,
                 password = state.password,
                 passwordConfirmation = state.passwordConfirmation,
-                region = state.region
+                region = state.region,
             )
 
-            when(val result = authRepository.register(request)){
-                is ApiResult.Success -> _uiState.update { it.copy(isLoadig = false, isRegister = true) }
+            when (val result = authRepository.register(request)) {
+                is ApiResult.Success -> _uiState.update { it.copy(isLoading = false, isRegistered = true) }
                 is ApiResult.Error -> _uiState.update {
-                    val errors = result.fieldErrors.mapValues { (_, msgs) -> msgs.first() }
+                    val apiErrors = result.fieldErrors.mapValues { (_, msgs) -> msgs.first() }
                     it.copy(
-                        isLoadig = false,
-                        fieldErrors = errors,
-                        errorMenssage  = if (errors.isEmpty()) result.message else null,
+                        isLoading = false,
+                        fieldErrors = apiErrors,
+                        errorMessage = if (apiErrors.isEmpty()) result.message else null,
                     )
                 }
             }
